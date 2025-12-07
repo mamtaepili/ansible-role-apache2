@@ -1,0 +1,21 @@
+---
+# tasks file for apache2
+- name: Install apache2
+  ansible.builtin.apt:
+    name: apache2
+    state: present
+
+- name: Start service httpd, if not started
+  ansible.builtin.service:
+    name: apache2
+    state: started
+
+- name: Copy file with owner and permissions
+  ansible.builtin.copy:
+    src: index.html
+    dest: /var/www/html/
+    owner: root
+    group: root
+    mode: '0644'
+    notify: Restart service apache2, in all cases
+
